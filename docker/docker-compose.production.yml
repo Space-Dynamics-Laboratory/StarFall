@@ -83,7 +83,7 @@ services:
     volumes:
       - type: volume
         source: production-dbdata
-        target: /var/lib/pgsql/16/data
+        target: /var/lib/postgresql/data
       # - ./latest.dump:/backups/latest.dump
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U postgres"]
