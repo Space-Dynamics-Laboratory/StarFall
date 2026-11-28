@@ -84,6 +84,11 @@ RUN set -eux; \
 # Add conda to path
 ENV PATH="${CONDA_INSTALL_DIR}/bin:${PATH}"
 
+# Conda requires accepting the Anaconda Terms of Service for the default channels.
+# Accept them non-interactively and keep conda's ToS cache in a writable directory.
+ENV XDG_CACHE_HOME=/tmp/.cache
+ENV CONDA_PLUGINS_AUTO_ACCEPT_TOS=yes
+
 # Initialize all shells to use conda environments
 RUN set -eux; \
   source $CONDA_INSTALL_DIR/bin/activate; \
