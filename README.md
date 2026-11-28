@@ -137,7 +137,7 @@ The StarFall web-based viewer will then be accessible from a browser by navigati
 After completing the above one-time installation process, the application can be launched at anytime using `./_scripts/start.py`.
 
 > If you would like dummy data populated in the database set `SKIP_INIT_4=false` in the `docker-compose.production.yml` and the database will populate the database with mock data upon initialization.
-> If you have already run StarFall you will need to remove the previous docker volume with  `docker volume rm production_dbdata`  for the database to trigger initialization.
+> If you have already run StarFall you will need to remove the previous docker volume for the database to trigger initialization: `docker volume rm starfall_devcontainer_production-dbdata` for the dev containers, or `docker volume rm docker_production-dbdata` for the production stack started with `docker compose -f ./docker/docker-compose.production.yml`.
 
 ### Shutting Down the Development Environment
 
